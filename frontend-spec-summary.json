@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "JobFinders Frontend Specification",
+    "version": "1.0.0",
+    "description": "Complete specification for building a Next.js 14 frontend for the JobFinders Flask backend",
+    "backend_tech": "Flask + MySQL + Redis",
+    "frontend_tech": "Next.js 14 (App Router) + TypeScript + Shadcn/ui",
+    "generated_at": "2024-12-19",
+    "total_endpoints": 85,
+    "total_models": 25
+  },
+  "spec_files": {
+    "main_spec": "jobfinders-frontend-spec.json",
+    "routes_spec": "jobfinders-routes-spec.json", 
+    "schemas_spec": "jobfinders-schemas-spec.json"
+  },
+  "key_features": {
+    "authentication": "JWT Bearer tokens with httpOnly cookies",
+    "file_upload": "Drag-drop with progress, 2MB limit, multiple formats",
+    "real_time": "Polling-based updates (no WebSockets)",
+    "ui_framework": "Shadcn/ui components with light/dark theme",
+    "api_proxy": "All API calls proxied through Next.js route handlers",
+    "error_handling": "Standardized JSON responses with success/error format",
+    "rate_limiting": "Flask-Limiter with Redis and user-aware keys",
+    "security": "Comprehensive headers, CSRF protection, input validation"
+  },
+  "api_structure": {
+    "auth_endpoints": 8,
+    "job_endpoints": 25,
+    "company_endpoints": 15,
+    "jobseeker_endpoints": 12,
+    "billing_endpoints": 8,
+    "admin_endpoints": 17
+  },
+  "database_models": {
+    "core_models": ["User", "JobSeekerProfile", "Employer", "Company", "Job"],
+    "application_models": ["JobApplication", "ATSReport", "SavedJob"],
+    "billing_models": ["BillingPlan", "CompanyBillingProfile", "Invoice"],
+    "ai_models": ["AIEnhancementSuggestion", "ATSOptimisationOutput", "JobMatchInsight"],
+    "notification_models": ["Notification", "NotificationPayload"]
+  },
+  "nextjs_conventions": {
+    "app_router": true,
+    "typescript": true,
+    "api_routes": "All API calls through /api/[...path]",
+    "middleware": "Auth middleware for protected routes",
+    "error_handling": "Global error boundary with toast notifications",
+    "state_management": "React Query for server state, Zustand for client state",
+    "styling": "Tailwind CSS with Shadcn/ui components"
+  },
+  "implementation_checklist": [
+    "Set up Next.js 14 project with TypeScript",
+    "Install and configure Shadcn/ui components",
+    "Implement authentication with JWT and httpOnly cookies",
+    "Create API proxy routes for all Flask endpoints",
+    "Build responsive layouts with top navigation and sidebar",
+    "Implement job search and filtering functionality",
+    "Create separate dashboards for jobseekers and employers",
+    "Add file upload with drag-drop and progress indicators",
+    "Implement real-time updates via polling",
+    "Set up error handling with toast notifications",
+    "Configure light/dark theme switching",
+    "Add comprehensive form validation",
+    "Implement pagination for all list views",
+    "Set up proper TypeScript types for all API responses"
+  ]
+}
