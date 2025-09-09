@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "backend_base_url": "http://localhost:5000",
+    "openapi_version": "3.1.0",
+    "generated_at": "2024-12-19T10:30:00Z",
+    "frontend_repo_name": "jobfinders-frontend"
+  },
+  "auth": {
+    "strategy": "jwt_bearer",
+    "token_storage": "httpOnly_cookie",
+    "refresh_endpoint": "POST /api/auth/refresh",
+    "login_endpoint": "POST /api/auth/login",
+    "logout_endpoint": "POST /api/auth/logout",
+    "register_endpoint": "POST /api/auth/register",
+    "password_reset_request_endpoint": "POST /api/auth/password-reset",
+    "password_reset_confirm_endpoint": "POST /api/auth/password-reset/confirm",
+    "roles": ["jobseeker", "employer", "admin"],
+    "oauth_providers": [],
+    "mfa": false
+  },
+  "subscriptions": {
+    "provider": "payfast",
+    "plans_endpoint": "GET /api/subscriptions/plans",
+    "subscribe_endpoint": "POST /api/subscriptions/subscribe",
+    "cancel_endpoint": "POST /api/subscriptions/cancel",
+    "status_endpoint": "GET /api/subscriptions/status",
+    "webhook_endpoint": "POST /api/subscriptions/webhook",
+    "frontend_paywall": true,
+    "trial_days": 14
+  },
+  "file_upload": {
+    "max_size_bytes": 2097152,
+    "allowed_mimes": ["image/jpeg", "image/png", "application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain", "text/markdown", "application/rtf", "application/vnd.oasis.opendocument.text"],
+    "storage": "local_disk",
+    "upload_endpoint": "POST /api/files/upload",
+    "delete_endpoint": "DELETE /api/files/<file_id>",
+    "frontend_drag_drop": true,
+    "show_preview": true
+  },
+  "realtime": {
+    "strategy": "polling",
+    "interval_ms": 5000,
+    "endpoints": [
+      {
+        "name": "notifications",
+        "poll_url": "GET /api/notifications/latest",
+        "method": "GET"
+      }
+    ]
+  },
+  "ui": {
+    "layout": "top_nav_sidebar",
+    "themes": ["light", "dark"],
+    "dashboards": {
+      "jobseeker": {
+        "route": "/dashboard/jobseeker",
+        "widgets": ["profile", "applied_jobs", "job_matches", "saved_jobs", "resume_upload"]
+      },
+      "employer": {
+        "route": "/dashboard/employer",
+        "widgets": ["company_profile", "posted_jobs", "applications", "subscription_status", "analytics"]
+      }
+    },
+    "toaster": "sonner",
+    "modals": ["auth", "paywall", "file_upload", "confirm"]
+  }
+}
